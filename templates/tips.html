@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Resume tips — Resume Booster{% endblock %}
+
+{% block content %}
+<section class="hero hero-compact">
+  <p class="eyebrow">Field notes</p>
+  <h1>What reviewers actually look for</h1>
+</section>
+
+<section class="panel">
+  <h2 class="panel-title">Checklist</h2>
+  <ul class="tip-list">
+    {% for item in guidance.checklist %}
+      <li class="tip tip-tip">{{ item }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="panel two-col">
+  <div>
+    <h2 class="panel-title">Average score seen</h2>
+    <p class="big-stat">{{ guidance.avg_score }}<span>/100</span></p>
+  </div>
+  <div>
+    <h2 class="panel-title">Most commonly missing</h2>
+    <ul class="plain-list">
+      {% for gap in guidance.common_gaps %}
+        <li>{{ gap }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Resume Booster — Check your resume{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Desk-check, not guesswork</p>
+  <h1>Give your resume a once-over<br>before it hits the pile.</h1>
+  <p class="hero-sub">Paste your text or drop a file. Get a completeness score, a
+    section-by-section read, and a short list of what to fix — in seconds.</p>
+</section>
+
+<section class="panel">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn is-active" data-tab="paste" type="button">Paste text</button>
+    <button class="tab-btn" data-tab="upload" type="button">Upload file</button>
+  </div>
+
+  <div class="tab-body is-active" id="tab-paste">
+    <form method="POST" action="{{ url_for('home') }}">
+      <label for="resume_text">Resume text</label>
+      <textarea id="resume_text" name="resume_text" rows="14"
+        placeholder="Paste your resume here (at least 100 characters)...">{{ resume_text or '' }}</textarea>
+      <button class="submit-btn" type="submit">Check my resume</button>
+    </form>
+  </div>
+
+  <div class="tab-body" id="tab-upload">
+    <form method="POST" action="{{ url_for('analyze_file') }}" enctype="multipart/form-data">
+      <label for="resume_file">Resume file — PDF, TXT, or DOCX (max 10 MB)</label>
+      <input type="file" id="resume_file" name="resume_file" accept=".pdf,.txt,.docx">
+      <button class="submit-btn" type="submit">Upload &amp; check</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
